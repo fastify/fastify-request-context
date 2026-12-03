@@ -3,6 +3,7 @@
 [![NPM Version][npm-image]][npm-url]
 [![NPM Downloads][downloads-image]][downloads-url]
 [![CI](https://github.com/fastify/fastify-request-context/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fastify/fastify-request-context/actions/workflows/ci.yml)
+[![neostandard javascript style](https://img.shields.io/badge/code_style-neostandard-brightgreen?style=flat)](https://github.com/neostandard/neostandard)
 
 Request-scoped storage support, based on [AsyncLocalStorage](https://nodejs.org/api/async_context.html#asynchronous-context-tracking).
 
@@ -13,14 +14,14 @@ nor will variables remain available once a request is completed.
 
 Frequent use-cases are persisting request-aware logger instances and user authorization information.
 
-
-
 ## Install
+
 ```
 npm i @fastify/request-context
 ```
 
 ### Compatibility
+
 | Plugin version | Fastify version |
 | ---------------|-----------------|
 | `>=6.x`        | `^5.x`          |
@@ -28,7 +29,6 @@ npm i @fastify/request-context
 | `>=2.x <4.x`   | `^3.x`          |
 | `^1.x`         | `^2.x`          |
 | `^1.x`         | `^1.x`          |
-
 
 Please note that if a Fastify version is out of support, then so are the corresponding versions of this plugin
 in the table above.
@@ -77,6 +77,12 @@ This plugin accepts options `hook` and `defaultStoreValues`, `createAsyncResourc
 * `hook` allows you to specify to which lifecycle hook should request context initialization be bound. Note that you need to initialize it on the earliest lifecycle stage that you intend to use it in, or earlier. Default value is `onRequest`.
 * `defaultStoreValues` / `defaultStoreValues(req: FastifyRequest)` sets initial values for the store (that can be later overwritten during request execution if needed). Can be set to either an object or a function that returns an object. The function will be sent the request object for the new context. This is an optional parameter.
 * `createAsyncResource` can specify a factory function that creates an extended `AsyncResource` object.
+
+When using body parsers or other EventEmitter-based plugins such as
+`@fastify/multipart`, initialize the request context after those plugins when
+possible, or bind it to a later hook such as `preValidation`. This lets the
+plugin re-enter the request context after parsing has emitted events in a
+different async context.
 
 From there you can set a context in another hook, route, or method that is within scope.
 
@@ -133,7 +139,7 @@ return app.ready()
 In TypeScript you are expected to augment the module to type your context:
 
 ```ts
-import {requestContext} from '@fastify/request-context'
+import { requestContext } from '@fastify/request-context'
 
 declare module '@fastify/request-context' {
   interface RequestContextData {
@@ -153,7 +159,7 @@ If you have `"strictNullChecks": true` (or have `"strict": true`, which sets `"s
 
 If functions depend on requestContext but are not called in a request, i.e. in tests or workers, they can be wrapped in the asyncLocalStorage instance of requestContext:
 
-```
+```ts
 import { asyncLocalStorage } from '@fastify/request-context';
 
 it('should set request context', () => {
@@ -169,6 +175,6 @@ it('should set request context', () => {
 Licensed under [MIT](./LICENSE).
 
 [npm-image]: https://img.shields.io/npm/v/@fastify/request-context.svg
-[npm-url]: https://npmjs.com/package/@fastify/request-context
+[npm-url]: https://www.npmjs.com/package/@fastify/request-context
 [downloads-image]: https://img.shields.io/npm/dm/fastify-request-context.svg
-[downloads-url]: https://npmjs.org/package/@fastify/request-context
+[downloads-url]: https://www.npmjs.com/package/@fastify/request-context
