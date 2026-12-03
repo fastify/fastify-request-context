@@ -66,7 +66,7 @@ expect<RequestContextDataFactory>().type.not.toBeAssignableFrom(() => ({ log: 'd
 
 expect(app.requestContext).type.toBe<RequestContext>()
 expect(requestContext).type.toBe<RequestContext>()
-expect(asyncLocalStorage).type.toBe<AsyncLocalStorage<RequestContextData>>()
+expect(asyncLocalStorage).type.toBe<AsyncLocalStorage<Partial<RequestContextData>>>()
 
 const getHandler: RouteHandlerMethod = function (request, _reply) {
   expect(request.requestContext).type.toBe<RequestContext>()

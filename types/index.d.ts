@@ -54,7 +54,7 @@ declare namespace fastifyRequestContext {
   }
 
   export const requestContext: RequestContext
-  export const asyncLocalStorage: AsyncLocalStorage<RequestContextData>
+  export const asyncLocalStorage: AsyncLocalStorage<Partial<RequestContextData>>
   export const fastifyRequestContext: FastifyRequestContext
   export { fastifyRequestContext as default }
 }
