@@ -61,7 +61,7 @@ function fastifyRequestContext (fastify, opts, next) {
 }
 
 module.exports = fp(fastifyRequestContext, {
-  fastify: '5.x',
+  fastify: '6.x',
   name: '@fastify/request-context',
 })
 module.exports.default = fastifyRequestContext
